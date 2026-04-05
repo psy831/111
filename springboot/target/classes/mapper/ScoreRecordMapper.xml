@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ScoreRecordMapper">
+    <insert id="insert">
+        insert ignore into `score_record` (user_id, delta_score, reason, biz_key, create_time)
+        values (#{userId}, #{deltaScore}, #{reason}, #{bizKey}, #{createTime})
+    </insert>
+
+    <select id="selectAll" resultType="com.example.entity.ScoreRecord">
+        select sr.*, u.name as userName
+        from `score_record` sr
+        left join `user` u on sr.user_id = u.id
+        <where>
+            <if test="userId != null"> and sr.user_id = #{userId}</if>
+            <if test="userName != null"> and u.name like concat('%', #{userName}, '%')</if>
+        </where>
+        order by sr.id desc
+    </select>
+</mapper>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.InheritorMapper">
+
+    <insert id="insert" parameterType="com.example.entity.Inheritor" useGeneratedKeys="true" keyProperty="id">
+        insert into `inheritor`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="avatar != null">avatar,</if>
+            <if test="heritageId != null">heritage_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="motto != null">motto,</if>
+            <if test="content != null">content,</if>
+            <if test="videoUrl != null">video_url,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="heritageId != null">#{heritageId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="motto != null">#{motto},</if>
+            <if test="content != null">#{content},</if>
+            <if test="videoUrl != null">#{videoUrl},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <delete id="deleteById">
+        delete from `inheritor` where id = #{id}
+    </delete>
+
+    <update id="updateById" parameterType="com.example.entity.Inheritor">
+        update `inheritor`
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="heritageId != null">heritage_id = #{heritageId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="motto != null">motto = #{motto},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="videoUrl != null">video_url = #{videoUrl},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.example.entity.Inheritor">
+        select i.*, h.name as heritageName, u.username as userName
+        from `inheritor` i
+        left join `heritage` h on i.heritage_id = h.id
+        left join `user` u on i.user_id = u.id
+        where i.id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.Inheritor">
+        select i.*, h.name as heritageName, u.username as userName
+        from `inheritor` i
+        left join `heritage` h on i.heritage_id = h.id
+        left join `user` u on i.user_id = u.id
+        <where>
+            <if test="name != null and name != ''">
+                and i.name like concat('%', #{name}, '%')
+            </if>
+            <if test="heritageId != null">
+                and i.heritage_id = #{heritageId}
+            </if>
+        </where>
+        order by i.id asc
+    </select>
+
+</mapper>

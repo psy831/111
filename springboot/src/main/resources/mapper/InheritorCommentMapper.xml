@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.InheritorCommentMapper">
+
+    <insert id="insert" parameterType="com.example.entity.InheritorComment" useGeneratedKeys="true" keyProperty="id">
+        insert into `inheritor_comment` (inheritor_id, user_id, content, create_time, reply_content, reply_time)
+        values (#{inheritorId}, #{userId}, #{content}, #{createTime}, #{replyContent}, #{replyTime})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.InheritorComment">
+        update `inheritor_comment`
+        <set>
+            <if test="content != null">content = #{content},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="replyContent != null">reply_content = #{replyContent},</if>
+            <if test="replyTime != null">reply_time = #{replyTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from `inheritor_comment` where id = #{id}
+    </delete>
+
+    <select id="selectAll" resultType="com.example.entity.InheritorComment">
+        select c.*, u.name as userName, u.avatar as userAvatar
+        from `inheritor_comment` c
+        left join `user` u on c.user_id = u.id
+        <where>
+            <if test="inheritorId != null">
+                and c.inheritor_id = #{inheritorId}
+            </if>
+            <if test="userId != null">
+                and c.user_id = #{userId}
+            </if>
+        </where>
+        order by c.id desc
+    </select>
+
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.GoodsMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into `goods` (name, img, description, score_price, stock, status, create_time)
+        values (#{name}, #{img}, #{description}, #{scorePrice}, #{stock}, #{status}, #{createTime})
+    </insert>
+
+    <update id="updateById">
+        update `goods`
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="img != null">img = #{img},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="scorePrice != null">score_price = #{scorePrice},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from `goods` where id = #{id}
+    </delete>
+
+    <select id="selectById" resultType="com.example.entity.Goods">
+        select * from `goods` where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.example.entity.Goods">
+        select * from `goods`
+        <where>
+            <if test="name != null"> and name like concat('%', #{name}, '%')</if>
+            <if test="status != null"> and status = #{status}</if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

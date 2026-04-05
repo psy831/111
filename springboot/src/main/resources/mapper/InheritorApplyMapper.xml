@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.InheritorApplyMapper">
+
+    <insert id="insert" parameterType="com.example.entity.InheritorApply">
+        insert into inheritor_apply (user_id, inheritor_id, phone, proof, status, create_time)
+        values (#{userId}, #{inheritorId}, #{phone}, #{proof}, #{status}, #{createTime})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.InheritorApply">
+        update inheritor_apply set status = #{status} where id = #{id}
+    </update>
+
+    <select id="selectAll" resultType="com.example.entity.InheritorApply">
+        select a.*, u.name as userName, i.name as inheritorName
+        from inheritor_apply a
+        left join user u on a.user_id = u.id
+        left join inheritor i on a.inheritor_id = i.id
+        <where>
+            <if test="status != null and status != ''">
+                and a.status = #{status}
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+
+    <delete id="deleteById">
+        delete from inheritor_apply where id = #{id}
+    </delete>
+</mapper>
